@@ -3,8 +3,13 @@
 (function () {
   const canvas = document.getElementById('game');
   const ctx = canvas.getContext('2d');
-  const VW = 900, VH = 620;
-  canvas.width = VW; canvas.height = VH;
+  function fit() {
+    const dpr = window.devicePixelRatio || 1;
+    canvas.width = Math.max(1, Math.round(canvas.clientWidth * dpr));
+    canvas.height = Math.max(1, Math.round(canvas.clientHeight * dpr));
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  fit(); addEventListener('resize', fit);
   const s = SIM.create();
   const keys = {};
   let last = 0, acc = 0;
@@ -40,7 +45,7 @@
     let dt = (ts - last) / 1000; last = ts;
     dt = Math.min(dt, 0.1);
     SIM.step(s, { want: wantDir() }, dt);
-    RENDER.draw(ctx, s, VW, VH);
+    RENDER.draw(ctx, s, canvas.clientWidth, canvas.clientHeight);
   }
   requestAnimationFrame(frame);
 })();
