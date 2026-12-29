@@ -8,6 +8,9 @@ Guide a blue fruit through a labyrinth, collect glowing boxes and turn the hunt 
 
 **Play it:** https://azure-fruit-maze.vercel.app
 
+
+![azure-fruit-maze Architecture](docs/architecture.svg)
+
 ## Features
 
 - **Grid-step movement** — smooth steps at the manual's
